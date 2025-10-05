@@ -5,5 +5,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/blogs', [\App\Http\Controllers\BlogController::class, 'index']); // 追加
+Route::get('/blogs', [\App\Http\Controllers\BlogController::class, 'index']);
 // パスが/blogs・HTTPメソッドがGET, BlogController のindexアクションを実行するよう定義
+Route::get('/blogs/create', [\App\Http\Controllers\BlogController::class, 'create']);
+Route::post('/blogs', [\App\Http\Controllers\BlogController::class, 'store']);

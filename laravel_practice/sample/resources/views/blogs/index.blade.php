@@ -27,6 +27,7 @@
         @endforeach {{-- <% end %>と同じ役割 --}}
     </table>
     <br>
+    <a href="/blogs/create">New Blog</a> {{-- createへ遷移するためのリンク --}}
 </body>
 
 </html>
