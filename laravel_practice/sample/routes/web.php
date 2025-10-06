@@ -12,3 +12,5 @@ Route::post('/blogs', [\App\Http\Controllers\BlogController::class, 'store']);
 Route::get('blogs/{id}', [\App\Http\Controllers\BlogController::class, 'show']);
 Route::get('blogs/{blog}/edit', [\App\Http\Controllers\BlogController::class, 'edit']);
 Route::put('blogs/{blog}', [\App\Http\Controllers\BlogController::class, 'update']);
+Route::get('blogs/{blog}/delete', [\App\Http\Controllers\BlogController::class, 'delete']);
+Route::delete('blogs/{blog}', [\App\Http\Controllers\BlogController::class, 'destroy']);
