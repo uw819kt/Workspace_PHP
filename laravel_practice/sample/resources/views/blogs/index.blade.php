@@ -24,6 +24,7 @@
                 <td>{{ $blog->content }}</td>
                 {{-- blog.titleやblog.contentと共通 --}}
                 <td><a href="{{ url('/blogs', $blog->id) }}">Detail</a></td> {{-- 詳細画面にアクセス --}}
+                <td><a href="{{ url("/blogs/$blog->id/edit") }}">Edit</a></td> {{-- 編集画面へ --}}
             </tr>
         @endforeach {{-- <% end %>と同じ役割 --}}
     </table>

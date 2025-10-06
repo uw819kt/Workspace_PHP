@@ -42,6 +42,22 @@ class BlogController extends Controller
         $blog = Blog::find($id); // idに基づきデータ1件取得/@blog = Blog.find(params[:id])
         return view('blogs.show', compact('blog')); // showのビューを表示
     }
+
+    public function edit($id) // --- (1)
+    {
+        $blog = Blog::find($id); // --- (2) idに基づきデータ1件取得/@blog = Blog.find(params[:id])
+        return view('blogs.edit', compact('blog')); // --- (3) editのビューを表示
+    }
+
+    public function update(Request $request, $id) // --- (4)
+    {
+        $blog = Blog::find($id); // --- (5)
+        $blog->title = $request->title;
+        $blog->content = $request->content;
+        $blog->save(); // --- (6)
+
+        return redirect("blogs/$id");
+    }
 }
 
 /*
@@ -56,10 +72,20 @@ viewで第一引数にblogs.createを指...(1)
 store action...(2)
 1.Blogモデルからインスタンス$blogを生成
 2.入力された titleとcontentをそれぞれ指定、それぞれのプロパティに代入して保持
-3.インスタンス$blogにsaveメソッドを使って保存
+3.$blogにsaveメソッドを使って保存
 4.redirectを使ってblogsを指定することで、保存後のページの遷移先を定義
 
 show action
-1.find($id)は、blogsテーブルのidに$idの値を持ったレコードを一つ取得、変数$blogに代入
+1.find($id)はblogsテーブルのidに$idの値を持ったレコードを一つ取得、変数$blogに代入
 2.viewと引数を用いて、ビューに戻り値を渡す
+
+edit action
+1.find($id)はblogsテーブルのidに$idの値を持ったレコードを一つ取得、変数$blogに代入
+2.viewと引数を用いて、ビューに戻り値を渡す
+
+update action
+1.更新するレコードをfindで取得
+2.入力された titleとcontentをそれぞれ指定、それぞれのプロパティに代入して保持
+3.$blogにsaveメソッドを使って更新(updateを使うこともできる)
+4.redirectを使ってblogsを指定することで、更新後のページの遷移先を定義
 */

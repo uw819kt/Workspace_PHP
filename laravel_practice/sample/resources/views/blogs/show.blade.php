@@ -16,7 +16,10 @@
         <strong>Content:</strong>
         {{ $blog->content }} {{-- @blog.content --}}
     </p>
-    <p><a href="/blogs">Back</a></p> {{-- 一覧画面に戻る --}}
+    <p>
+        <a href="/blogs">Back</a> | {{-- 一覧画面に戻る --}}
+        <a href="{{ url("/blogs/$blog->id/edit") }}">Edit</a> {{-- 編集画面へ --}}
+    </p>
 </body>
 
 </html>
