@@ -23,6 +23,7 @@
                 <td>{{ $blog->title }}</td> {{-- (2) --}}
                 <td>{{ $blog->content }}</td>
                 {{-- blog.titleやblog.contentと共通 --}}
+                <td><a href="{{ url('/blogs', $blog->id) }}">Detail</a></td> {{-- 詳細画面にアクセス --}}
             </tr>
         @endforeach {{-- <% end %>と同じ役割 --}}
     </table>

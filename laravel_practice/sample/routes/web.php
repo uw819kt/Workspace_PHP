@@ -9,3 +9,4 @@ Route::get('/blogs', [\App\Http\Controllers\BlogController::class, 'index']);
 // パスが/blogs・HTTPメソッドがGET, BlogController のindexアクションを実行するよう定義
 Route::get('/blogs/create', [\App\Http\Controllers\BlogController::class, 'create']);
 Route::post('/blogs', [\App\Http\Controllers\BlogController::class, 'store']);
+Route::get('blogs/{id}', [\App\Http\Controllers\BlogController::class, 'show']);

@@ -36,6 +36,12 @@ class BlogController extends Controller
 
         return redirect('blogs'); // blogsという名前のURLにリダイレクト
     }
+
+    public function show($id)
+    {
+        $blog = Blog::find($id); // idに基づきデータ1件取得/@blog = Blog.find(params[:id])
+        return view('blogs.show', compact('blog')); // showのビューを表示
+    }
 }
 
 /*
@@ -52,4 +58,8 @@ store action...(2)
 2.入力された titleとcontentをそれぞれ指定、それぞれのプロパティに代入して保持
 3.インスタンス$blogにsaveメソッドを使って保存
 4.redirectを使ってblogsを指定することで、保存後のページの遷移先を定義
+
+show action
+1.find($id)は、blogsテーブルのidに$idの値を持ったレコードを一つ取得、変数$blogに代入
+2.viewと引数を用いて、ビューに戻り値を渡す
 */
